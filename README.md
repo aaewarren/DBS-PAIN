@@ -39,8 +39,6 @@ cd DBS-PAIN
 pip install -r requirements.txt
 ```
 
-This takes a few minutes.
-
 ## 3. Demo
 
 `demo/` holds a simulated dataset of 16 simulated patients, each with one CM lead and one VPL or VPM lead (64 observations). Pain relief was simulated to depend on lead position for CM leads only. Nothing in it comes from a real patient.
