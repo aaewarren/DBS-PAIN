@@ -1,0 +1,9 @@
+subject_id,lead_id,target,phase,years_post_surgery,efield_simbio,efield_ossdbs,pre_VAS_Avg,post_VAS_Avg,pre_VAS_Max,post_VAS_Max,pre_VAS_Pres,post_VAS_Pres,pre_VAS_Touch,post_VAS_Touch
+sub-003,sub-003_RE1,CM,test,0.0192,efields/simbio/sub-003_RE1_test.nii.gz,efields/ossdbs/sub-003_RE1_test.nii.gz,6,2,7,4,7,0,6,0
+sub-003,sub-003_RE1,CM,chronic,0.4466,efields/simbio/sub-003_RE1_followup1.nii.gz,efields/ossdbs/sub-003_RE1_followup1.nii.gz,6,2,7,4,7,0,6,1
+sub-003,sub-003_RE1,CM,chronic,1.6137,efields/simbio/sub-003_RE1_followup2.nii.gz,efields/ossdbs/sub-003_RE1_followup2.nii.gz,6,2,7,4,7,0,6,1
+sub-003,sub-003_RE2,VPL,test,0.0192,efields/simbio/sub-003_RE2_test.nii.gz,efields/ossdbs/sub-003_RE2_test.nii.gz,6,7,7,7,7,6,6,6
+sub-027,sub-027_LE1,CM,test,0.0192,efields/simbio/sub-027_LE1_test.nii.gz,efields/ossdbs/sub-027_LE1_test.nii.gz,6,2,9,6,6,2,10,3
+sub-027,sub-027_LE1,CM,chronic,0.3863,efields/simbio/sub-027_LE1_followup1.nii.gz,efields/ossdbs/sub-027_LE1_followup1.nii.gz,6,3,9,6,6,3,10,4
+sub-027,sub-027_LE1,CM,chronic,1.9014,efields/simbio/sub-027_LE1_followup2.nii.gz,efields/ossdbs/sub-027_LE1_followup2.nii.gz,6,5,9,8,6,5,10,6
+sub-027,sub-027_LE2,VPM,test,0.0192,efields/simbio/sub-027_LE2_test.nii.gz,efields/ossdbs/sub-027_LE2_test.nii.gz,6,5,9,8,6,6,10,6
