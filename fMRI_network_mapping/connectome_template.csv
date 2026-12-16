@@ -1,0 +1,5 @@
+subject,dtseries,surface_left,surface_right
+subject-1,fmri/subject-1/run-1.dtseries.nii,surfaces/subject-1.L.midthickness.surf.gii,surfaces/subject-1.R.midthickness.surf.gii
+subject-1,fmri/subject-1/run-2.dtseries.nii,surfaces/subject-1.L.midthickness.surf.gii,surfaces/subject-1.R.midthickness.surf.gii
+subject-2,fmri/subject-2/run-1.dtseries.nii,surfaces/subject-2.L.midthickness.surf.gii,surfaces/subject-2.R.midthickness.surf.gii
+subject-2,fmri/subject-2/run-2.dtseries.nii,surfaces/subject-2.L.midthickness.surf.gii,surfaces/subject-2.R.midthickness.surf.gii
