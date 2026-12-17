@@ -22,7 +22,7 @@
 #6. Denoising with XCP-D: regression of the ICA-AROMA noise components, removal of volumes with framewise displacement > 0.3 mm, and 4 mm FWHM smoothing
 
 #The functional connectome uses the denoised, smoothed output of step 6 (<subject>_task-rest_space-fsLR_den-91k_desc-denoisedSmoothed_bold.dtseries.nii).
-#Only patients (not healthy controls or post-surgical follow-up scans) with at least 100 remaining volumes (5 min) were included, yielding 77 patients. This is applied when listing the fMRI runs for networkmapping/seeded_connectivity_maps.py (not in this script).
+#Only patients (not healthy controls or post-surgical follow-up scans) with at least 100 remaining volumes (5 min) were included, yielding 77 patients. This is applied when listing the fMRI runs for fMRI_network_mapping/seeded_connectivity_maps.py (not in this script).
 
 set -e
 
