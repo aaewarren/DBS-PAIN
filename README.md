@@ -41,7 +41,9 @@ pip install -r requirements.txt
 
 ## 3. Demo
 
-`demo/` holds a simulated dataset of 16 simulated patients, each with one CM lead and one VPL or VPM lead (64 observations). Pain relief was simulated to depend on lead position for CM leads only. The tractogram (`demo/connectome.tck`) is a small sample of the normative structural connectome (3,000 streamlines that pass through the thalamus). **Nothing in the demo comes from a real patient.**
+`demo/` holds a simulated dataset of 16 simulated patients, each with one CM lead and one VPL or VPM lead (64 observations). Pain relief was simulated to depend on lead position for CM leads only. The tractogram (`demo/connectome.tck`) is a small sample of the normative structural connectome (3,000 streamlines that pass through the thalamus). 
+
+**Nothing in the demo comes from a real patient.**
 
 Run from the top folder of the repository:
 
