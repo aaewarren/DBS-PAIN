@@ -41,7 +41,7 @@ pip install -r requirements.txt
 
 ## 3. Demo
 
-`demo/` holds a simulated dataset of 16 simulated patients, each with one CM lead and one VPL or VPM lead (64 observations). Pain relief was simulated to depend on lead position for CM leads only. Nothing in it comes from a real patient.
+`demo/` holds a simulated dataset of 16 simulated patients, each with one CM lead and one VPL or VPM lead (64 observations). Pain relief was simulated to depend on lead position for CM leads only. The tractogram (`demo/connectome.tck`) is a small sample of the normative structural connectome (3,000 streamlines that pass through the thalamus). **Nothing in the demo comes from a real patient.**
 
 Run from the top folder of the repository:
 
@@ -60,8 +60,8 @@ python fMRI_network_mapping/network_mapping.py --observations demo/observations.
 | Analysis | CM | VPL-VPM |
 |---|---|---|
 | Sweet spot mapping | rho = 0.86, p < 0.001 | rho = -0.02, p = 0.94 |
-| Fiber filtering | rho = 0.85, p < 0.001 | rho = -0.06, p = 0.84 |
-| Network mapping | rho = 0.71, p = 0.002 | rho = 0.19, p = 0.49 |
+| Fiber filtering | rho = 0.67, p = 0.005 | rho = 0.09, p = 0.73 |
+| Network mapping | rho = 0.76, p < 0.001 | rho = 0.16, p = 0.56 |
 
 **Expected run time.** About 6 minutes for sweet spot mapping and about 10 seconds for each of the other three commands.
 
@@ -75,7 +75,6 @@ python fMRI_network_mapping/network_mapping.py --observations demo/observations.
 ```bash
 antsApplyTransforms -d 3 -i efield_MNI2009b.nii.gz -r MNI152_T1_2mm.nii.gz -t 6thgen_2_2009bInverseComposite.h5 -n Linear -o efield_MNI6thgen_2mm.nii.gz
 ```
-
 Then list the fMRI runs of the connectome in a `.csv` file (see `connectome_template.csv`) and run the two network mapping commands as in the demo, once per functional connectome.
 
 The scripts report uncorrected p-values. In the paper, the primary tests of the three analyses were corrected together for each outcome (false discovery rate), as described in the Methods.
