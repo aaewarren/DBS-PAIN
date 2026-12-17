@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Makes the small simulated dataset in this folder, used to demonstrate the three mapping analyses.
-Nothing here comes from a patient.
+Makes the simulated parts of the small dataset in this folder, used to demonstrate the three mapping
+analyses. Nothing here comes from a patient.
 
 16 simulated patients each have one CM lead and one VPL or VPM lead, each with a test-phase and a
 chronic observation (64 observations). Pain relief is simulated so that it depends on where the lead is
@@ -11,16 +11,26 @@ Written to this folder:
 
 observations.csv        one row per observation (the --observations file of all three analyses)
 efields/<model>/        one simulated E-field per observation and E-field model (1 mm, V/m)
-connectome.tck          2,500 simulated streamlines passing through the thalamus (for fiber filtering)
+connectome.tck          3,000 streamlines of the normative structural connectome that pass through the
+                        thalamus (for fiber filtering). Not made by this script, see the end of this text.
 fmri/                   simulated resting-state fMRI of four "subjects" (CIFTI, 3 mm voxels around the thalamus)
 connectome.csv          list of those fMRI runs (the --connectome file of seeded_connectivity_maps.py)
 
 In the demo the same E-fields are used for all three analyses. In the paper, the E-fields were first
 warped from MNI ICBM 2009b space to the space of the fMRI data for network mapping.
 
+connectome.tck was taken from the normative tractogram (HCP100SUBJ_tracts_..., see the README for where
+to download it) with MRtrix3, and then saved again with nibabel so that the file header holds only the
+streamlines:
+
+tckedit HCP100SUBJ_tracts_5mill_wholebrain_ds_min10mm_max250mm_backtrack_gmwmi_act.tck selected.tck \
+    -include 13,-20,1,9 -minlength 30 -number 3000
+tckresample selected.tck connectome.tck -step_size 1.5
+
 Usage (from the top folder of the repository): python demo/make_demo_data.py
 """
 
+import itertools
 import os
 
 import nibabel as nib
@@ -71,29 +81,18 @@ for p in range(1, N_PATIENTS + 1):
             rows.append(row)
 pd.DataFrame(rows).to_csv(f"{OUT}/observations.csv", index=False)
 
-# simulated tractogram: gently curved streamlines, 50-90 mm long, passing within about 8 mm of the thalamus
-streamlines = []
-for _ in range(2500):
-    through = np.array([13.0, -20.0, 1.0]) + rng.normal(0, 4.0, 3)
-    direction = rng.normal(0, 1, 3)
-    direction /= np.linalg.norm(direction)
-    bend = np.cross(direction, rng.normal(0, 1, 3))
-    bend /= np.linalg.norm(bend)
-    s = np.arange(-0.5, 0.5001, 1.5 / 70) * rng.uniform(50, 90)
-    streamlines.append((through + np.outer(s, direction) + np.outer(0.002 * s ** 2, bend)).astype(np.float32))
-nib.streamlines.save(nib.streamlines.Tractogram(streamlines, affine_to_rasmm=np.eye(4)), f"{OUT}/connectome.tck")
-
-# simulated fMRI: 3 mm voxels in a box around the thalamus; six spatial patterns shared by all subjects,
-# each with its own time course in each subject, plus noise
+# simulated fMRI: 3 mm voxels in a box around the thalamus; spatial patterns centred every 7 mm, shared by all
+# subjects, each with its own time course in each subject, plus noise
+rng = np.random.default_rng(2027)
 shape, affine = (14, 14, 10), np.array([[3.0, 0, 0, -21], [0, 3.0, 0, -42], [0, 0, 3.0, -15], [0, 0, 0, 1]])
 axis = nib.cifti2.BrainModelAxis.from_mask(np.ones(shape, bool), affine=affine, name="other")
 xyz = nib.affines.apply_affine(affine, axis.voxel)
-patterns = np.stack([np.exp(-((xyz - c) ** 2).sum(1) / (2 * 8.0 ** 2))
-                     for c in xyz[rng.choice(len(xyz), 6, replace=False)]])
+centres = np.array(list(itertools.product(*[np.arange(lo + 3.5, hi, 7.0) for lo, hi in zip(xyz.min(0), xyz.max(0))])))
+patterns = np.stack([np.exp(-((xyz - c) ** 2).sum(1) / (2 * 5.0 ** 2)) for c in centres])
 os.makedirs(f"{OUT}/fmri", exist_ok=True)
 runs = []
 for s in range(1, 5):
-    data = rng.normal(0, 1, (120, 6)) @ patterns + rng.normal(0, 0.5, (120, len(xyz)))
+    data = rng.normal(0, 1, (120, len(centres))) @ patterns + rng.normal(0, 0.5, (120, len(xyz)))
     header = nib.Cifti2Header.from_axes([nib.cifti2.SeriesAxis(0, 1, 120), axis])
     path = f"{OUT}/fmri/subject-{s}.dtseries.nii"
     nib.save(nib.Cifti2Image(data.astype(np.float32), header=header), path)
