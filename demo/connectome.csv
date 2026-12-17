@@ -1,0 +1,5 @@
+subject,dtseries,surface_left,surface_right
+subject-1,demo/fmri/subject-1.dtseries.nii,,
+subject-2,demo/fmri/subject-2.dtseries.nii,,
+subject-3,demo/fmri/subject-3.dtseries.nii,,
+subject-4,demo/fmri/subject-4.dtseries.nii,,
